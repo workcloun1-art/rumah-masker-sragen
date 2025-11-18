@@ -1,0 +1,73 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rumah Masker Sragen - Scan</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- html5-qrcode (CDN) -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/minified/html5-qrcode.min.js"></script>
+  <!-- optional firebase config (user must fill) -->
+  <script src="firebase-config-sample.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="form-left">
+      <label>ID Paket</label>
+      <input id="idPaket" placeholder="Masukkan ID Paket" />
+
+      <label>Waktu & Tanggal</label>
+      <input id="waktu" readonly />
+
+      <label>Jenis Pengantaran</label>
+      <select id="jenis">
+        <option value="Kurir">Kurir</option>
+        <option value="Ambil Sendiri">Ambil Sendiri</option>
+      </select>
+    </div>
+
+    <div class="brand">
+      <h1>Rumah Masker Sragen</h1>
+    </div>
+
+    <div class="clock-wrap">
+      <div id="clock" class="clock">00:00:00</div>
+      <div class="tz">WIB</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="scanner">
+      <div id="reader" style="width:320px"></div>
+      <div class="scanner-controls">
+        <button id="startBtn">Start Scan</button>
+        <button id="stopBtn" disabled>Stop Scan</button>
+        <button id="clearBtn">Bersihkan Table</button>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <h2>Data Yang Di Scan</h2>
+      <table id="dataTable">
+        <thead>
+          <tr><th>ID Paket</th><th>Scan</th><th>Waktu</th><th>Jenis</th></tr>
+        </thead>
+        <tbody id="dataBody"></tbody>
+      </table>
+
+      <div class="actions">
+        <button id="exportBtn">Export Excel</button>
+        <button id="pushSheetBtn">Kirim ke Google Sheet</button>
+        <button id="pushFirebaseBtn">Kirim ke Firebase</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Created for Rumah Masker Sragen — edit README.md for deployment steps</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
